@@ -2728,7 +2728,7 @@ function initNetflixVideoControls(video) {
     netflixControlsInitialized = true;
 
     document
-        .querySelectorAll(".netflix-control-btn")
+        .querySelectorAll(".netflix-control-btn[data-seek]")
         .forEach(button => {
 
             button.addEventListener("click", () => {
@@ -2741,6 +2741,15 @@ function initNetflixVideoControls(video) {
             });
 
         });
+
+    const nextButton =
+        document.querySelector("[data-netflix-next]");
+
+    if(nextButton){
+        nextButton.addEventListener("click", () => {
+            skipNetflixEndingVideo(nextButton);
+        });
+    }
 
 }
 
@@ -2817,6 +2826,28 @@ function showNetflixSeekIndicator(seconds) {
             indicator.remove();
         }
     });
+
+}
+
+function skipNetflixEndingVideo(button) {
+
+    const video =
+        document.getElementById("netflixEndingVideo");
+
+    if(video){
+        video.onended = null;
+        video.pause();
+    }
+
+    gsap.fromTo(button, {
+        scale: 0.94
+    }, {
+        scale: 1,
+        duration: 0.28,
+        ease: "back.out(2.2)"
+    });
+
+    handleNetflixVideoEnded();
 
 }
 

@@ -1340,10 +1340,10 @@ h2{
     position:relative;
     z-index:4;
     display:grid;
-    grid-template-columns:repeat(4,max-content);
+    grid-template-columns:repeat(5,max-content);
     justify-content:center;
     gap:clamp(10px,1.6vw,16px);
-    width:min(760px,calc(100vw - 28px));
+    width:min(940px,calc(100vw - 28px));
     opacity:0;
     pointer-events:none;
 }
@@ -1395,6 +1395,13 @@ h2{
 
 .netflix-control-btn:active{
     transform:scale(.96);
+}
+
+.netflix-next-btn{
+    border-color:rgba(229,9,20,.78);
+    background:
+        linear-gradient(145deg,rgba(229,9,20,.52),rgba(255,255,255,.08)),
+        rgba(18,18,18,.86);
 }
 
 .netflix-skip-indicator{
@@ -2059,6 +2066,10 @@ h2{
         padding:12px 10px;
         border-radius:16px;
         font-size:.95rem;
+    }
+
+    .netflix-next-btn{
+        grid-column:1 / -1;
     }
 
     .netflix-skip-indicator{
